@@ -1,0 +1,29 @@
+<div class="modal-overlay" [class.open]="course" (click)="onClose()" *ngIf="course as c">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-top" [style.background]="color">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path [attr.d]="iconPath"/></svg>
+      <button class="modal-close" (click)="onClose()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tags">
+        <span class="tag">{{ c.level }}</span>
+        <span class="tag">{{ c.hours }}h</span>
+        <span class="tag">{{ c.lessons.length }} lessons</span>
+      </div>
+      <h2>{{ c.title }}</h2>
+      <p class="desc">{{ c.description }}</p>
+      <div class="curriculum">
+        <div class="lesson" *ngFor="let l of c.lessons; let i = index">
+          <span><span class="n">0{{ i + 1 }}</span>{{ l.title }}</span>
+          <span class="dur">{{ l.duration }}</span>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <div class="price">${{ c.price }}</div>
+        <button class="btn btn-gold" (click)="onEnroll()" [disabled]="enrolled">
+          {{ enrolled ? 'Enrolled ✓' : 'Enroll now' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

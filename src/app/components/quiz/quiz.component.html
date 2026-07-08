@@ -1,0 +1,24 @@
+<section>
+  <div class="wrap">
+    <div class="section-head centered">
+      <p class="eyebrow">Try a checkpoint</p>
+      <h2>A real lesson quiz</h2>
+      <p>This is exactly what a checkpoint looks like mid-course. Give it a try.</p>
+    </div>
+    <div class="quiz-card">
+      <p class="quiz-q">{{ question }}</p>
+      <div>
+        <button *ngFor="let opt of options" class="quiz-opt"
+                [class.correct]="answered() && opt.correct"
+                [class.wrong]="answered() && selected() === opt && !opt.correct"
+                (click)="select(opt)">
+          {{ opt.text }}
+        </button>
+      </div>
+      <div class="quiz-feedback" [style.color]="selected()?.correct ? '#4C7A4E' : '#B5542E'">{{ feedback }}</div>
+      <div class="quiz-progress">
+        <span><i style="width:100%"></i></span><span><i style="width:0%"></i></span><span><i style="width:0%"></i></span>
+      </div>
+    </div>
+  </div>
+</section>

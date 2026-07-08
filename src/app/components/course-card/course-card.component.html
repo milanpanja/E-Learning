@@ -1,0 +1,15 @@
+<div class="course-card" (click)="onOpen()">
+  <div class="course-thumb" [style.background]="color + '22'">
+    <svg viewBox="0 0 24 24" fill="none" [attr.stroke]="color" stroke-width="1.5"><path [attr.d]="iconPath"/></svg>
+  </div>
+  <div class="course-body">
+    <span class="course-level">{{ course.level }}</span>
+    <h3>{{ course.title }}</h3>
+    <div class="stars">{{ stars }} <span class="mono rating-num">{{ course.rating }}</span></div>
+    <div class="course-foot">
+      <span class="price">${{ course.price }}</span>
+      <button class="btn btn-ghost" (click)="$event.stopPropagation(); onOpen()">View route →</button>
+    </div>
+    <div class="course-meta"><span>{{ course.hours }}h total</span><span>{{ course.lessons.length }} checkpoints</span></div>
+  </div>
+</div>

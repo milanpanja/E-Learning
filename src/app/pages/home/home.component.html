@@ -1,0 +1,109 @@
+<app-hero></app-hero>
+
+<section id="paths">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Base camps</p>
+        <h2>Pick a trailhead</h2>
+      </div>
+      <p>Every path starts somewhere familiar. Choose a base camp and we'll route you to the summit.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" *ngFor="let cat of categories">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path [attr.d]="cat.icon"/></svg>
+        <h3>{{ cat.name }}</h3>
+        <p>{{ cat.count }} courses · {{ cat.note }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-course-list></app-course-list>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">The route</p>
+        <h2>How Ridgeline works</h2>
+      </div>
+    </div>
+    <div class="trail-steps">
+      <div class="step" *ngFor="let s of steps">
+        <div class="mark">{{ s.n }}</div>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.text }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-quiz></app-quiz>
+<app-dashboard></app-dashboard>
+
+<section>
+  <div class="wrap">
+    <div class="section-head centered">
+      <p class="eyebrow">Trail reports</p>
+      <h2>From people who summited</h2>
+    </div>
+    <div class="testi-track">
+      <div class="testi-card" *ngFor="let t of testimonials">
+        <p>"{{ t.quote }}"</p>
+        <div class="testi-who">
+          <div class="avatar">{{ t.name[0] }}</div>
+          <div><b>{{ t.name }}</b><span>{{ t.role }}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-head centered">
+      <p class="eyebrow">Gear up</p>
+      <h2>Simple pricing</h2>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <h3>Day Hiker</h3>
+        <div class="amt">$0</div>
+        <ul>
+          <li>3 free courses</li><li>Community forum</li><li>Progress tracking</li>
+        </ul>
+        <a href="#" class="btn btn-ghost">Start free</a>
+      </div>
+      <div class="price-card featured">
+        <h3>Trailblazer</h3>
+        <div class="amt">$19<span>/mo</span></div>
+        <ul>
+          <li>Full course library</li><li>Weekly office hours</li><li>Certificates</li><li>Downloadable resources</li>
+        </ul>
+        <a href="#" class="btn btn-gold">Get Trailblazer</a>
+      </div>
+      <div class="price-card">
+        <h3>Expedition (Teams)</h3>
+        <div class="amt">$49<span>/mo per seat</span></div>
+        <ul>
+          <li>Everything in Trailblazer</li><li>Team progress dashboard</li><li>Custom learning paths</li>
+        </ul>
+        <a href="#" class="btn btn-ghost">Talk to sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="news">
+      <h2>Trail dispatches, monthly</h2>
+      <p>New courses, learning-path guides, and the odd hiking metaphor. No spam.</p>
+      <form class="news-form" (submit)="subscribe($event)">
+        <input type="email" placeholder="you@email.com" required [disabled]="subscribed">
+        <button class="btn btn-gold" type="submit" [disabled]="subscribed">{{ subscribed ? 'Subscribed ✓' : 'Subscribe' }}</button>
+      </form>
+    </div>
+  </div>
+</section>

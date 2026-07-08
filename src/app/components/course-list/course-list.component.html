@@ -1,0 +1,28 @@
+<section id="explore">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Explore</p>
+        <h2>Courses on the map</h2>
+      </div>
+      <p>Search, filter by difficulty, and open any course to see the full route before you commit.</p>
+    </div>
+
+    <div class="filter-bar">
+      <input type="search" placeholder="Search courses, instructors, topics…"
+             [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)">
+      <button *ngFor="let lvl of levels" class="chip" [class.active]="activeLevel() === lvl" (click)="setLevel(lvl)">
+        {{ lvl === 'all' ? 'All levels' : (lvl | titlecase) }}
+      </button>
+    </div>
+
+    <div class="course-grid" *ngIf="filteredCourses().length; else empty">
+      <app-course-card *ngFor="let c of filteredCourses()" [course]="c" (open)="openCourse($event)"></app-course-card>
+    </div>
+    <ng-template #empty>
+      <p class="no-results">No courses match that search yet — try a different term or level.</p>
+    </ng-template>
+  </div>
+</section>
+
+<app-course-modal [course]="selectedCourse()" (close)="closeModal()"></app-course-modal>

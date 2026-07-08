@@ -1,0 +1,39 @@
+<section id="dashboard">
+  <div class="wrap">
+    <div class="dash">
+      <p class="eyebrow">Your trail log</p>
+      <h2 class="dash-title">Dashboard</h2>
+      <div class="dash-grid">
+        <div class="dash-card">
+          <h3>Progress this week</h3>
+          <div class="ring-row">
+            <div class="ring">
+              <svg viewBox="0 0 36 36"><path d="M18 2.5a15.5 15.5 0 010 31 15.5 15.5 0 010-31" fill="none" stroke="rgba(243,238,226,0.15)" stroke-width="3"/><path d="M18 2.5a15.5 15.5 0 010 31 15.5 15.5 0 010-31" fill="none" stroke="#D9A441" stroke-width="3" stroke-dasharray="72 100" stroke-linecap="round"/></svg>
+              <span>Course: React Paths</span>
+            </div>
+            <div class="ring">
+              <svg viewBox="0 0 36 36"><path d="M18 2.5a15.5 15.5 0 010 31 15.5 15.5 0 010-31" fill="none" stroke="rgba(243,238,226,0.15)" stroke-width="3"/><path d="M18 2.5a15.5 15.5 0 010 31 15.5 15.5 0 010-31" fill="none" stroke="#4E7690" stroke-width="3" stroke-dasharray="40 100" stroke-linecap="round"/></svg>
+              <span>Course: SQL Basics</span>
+            </div>
+          </div>
+          <p class="mini-label">Streak</p>
+          <div class="streak-row">
+            <div class="streak-day" *ngFor="let s of streak" [class.done]="s.done">{{ s.day }}</div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <h3>Badges earned</h3>
+          <div class="badge-row">
+            <div class="badge" *ngFor="let b of badges">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" *ngIf="b.path"><path [attr.d]="b.path"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" *ngIf="!b.path"><circle cx="12" cy="12" r="9"/></svg>
+              {{ b.label }}
+            </div>
+          </div>
+          <p class="mini-label">Next checkpoint</p>
+          <p class="next-lesson">Lesson 6 · State management patterns <span class="mono next-time">· 18 min</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
